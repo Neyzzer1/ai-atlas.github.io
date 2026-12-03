@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный конструктор промптов для учёбы, текстов, поиска, изображений и кода.">
+  <meta name="theme-color" content="#f9f8f4">
+  <title>Практикум — Нейроатлас</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span> Нейроатлас</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Нейросети</a>
+        <a href="guide.html">Гайд по промптам</a>
+        <a href="links.html">Ссылки</a>
+        <a href="workshop.html" aria-current="page">Практикум</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap page-intro">
+      <p class="eyebrow"><span aria-hidden="true"></span> Практикум</p>
+      <h1>Собери промпт<span class="hero-period">.</span></h1>
+      <p>Выбери тип задачи, допиши детали и скопируй готовый запрос в подходящую нейросеть.</p>
+    </section>
+    <div class="wrap page-content">
+      <noscript><p class="catalog-note">Для конструктора нужен JavaScript. Готовый пример можно взять в <a href="guide.html#example">гайде по промптам</a>.</p></noscript>
+      <section class="workshop-grid" data-workshop aria-label="Конструктор промптов" hidden>
+        <form class="builder" id="prompt-builder">
+          <h2>Твоя задача</h2>
+          <div class="field"><label for="scenario">Тип задачи</label>
+            <select id="scenario" name="scenario">
+              <option value="study">Разобраться в теме</option>
+              <option value="write">Написать текст</option>
+              <option value="research">Найти источники</option>
+              <option value="image">Создать изображение</option>
+              <option value="code">Разобрать код</option>
+            </select>
+          </div>
+          <div class="field"><label for="task">Что нужно сделать?</label><textarea id="task" name="task" rows="2" maxlength="700" required></textarea></div>
+          <div class="field"><label for="context">Контекст <span>(по желанию)</span></label><textarea id="context" name="context" rows="2" maxlength="900"></textarea></div>
+          <div class="field"><label for="format">Каким должен быть ответ? <span>(по желанию)</span></label><textarea id="format" name="format" rows="2" maxlength="700"></textarea></div>
+          <div class="builder-actions"><button type="submit" class="button button-primary">Собрать промпт</button><button type="button" class="button button-outline" data-example>Подставить пример</button></div>
+        </form>
+        <section class="prompt-panel" aria-labelledby="prompt-title">
+          <h2 id="prompt-title">Готовый промпт</h2>
+          <p class="prompt-placeholder" data-prompt-placeholder>Заполни задачу и нажми «Собрать промпт».</p>
+          <label class="sr-only" for="built-prompt">Текст готового промпта</label>
+          <textarea id="built-prompt" class="built-prompt" rows="10" readonly hidden></textarea>
+          <div class="prompt-actions"><button type="button" class="button button-primary button-small" data-copy="built-prompt" hidden>Скопировать</button><span class="copy-status" role="status"></span></div>
+          <p class="prompt-match" data-match hidden>Для этой задачи попробуй <a href="index.html#chatgpt" data-match-link>ChatGPT</a>.</p>
+        </section>
+      </section>
+      <section class="content-section experiment" aria-labelledby="experiment-title">
+        <h2 id="experiment-title">Эксперимент с двумя ответами</h2>
+        <p>Отправь один и тот же промпт двум сервисам. Поставь галочку за каждый критерий, который выполнили оба. Если есть различия, посмотри, какой ответ лучше подходит к твоей задаче.</p>
+        <div class="check-grid">
+          <label><input type="checkbox"> Все пункты запроса выполнены</label>
+          <label><input type="checkbox"> Факты удалось проверить</label>
+          <label><input type="checkbox"> Формат подходит для задачи</label>
+        </div>
+      </section>
+      <aside class="section-cta"><div><h2>Выбери, где попробовать</h2><p>Все сервисы собраны на одной странице.</p></div><a class="button button-dark" href="links.html">К ссылкам</a></aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span> Нейроатлас</a>
+      <p>Путеводитель по работе с нейросетями</p>
+      <a class="text-link" href="links.html">Официальные сайты</a>
+    </div>
+  </footer>
+</body>
+</html>
